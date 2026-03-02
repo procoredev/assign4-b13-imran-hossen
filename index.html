@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>job appl Tracker</title>
+
+
+</head>
+<body class="bg-gray-300">
+    
+    <header class="w-[80%] mx-auto ">
+        <h1 class="font-bold text-6xl text-black-500 mx-auto pb-[20px]">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-8 ">
+            <div class="bg-white p-4 rounded-md">
+                <p>Total</p>
+                <p id="total">0</p>
+            </div>
+            <div class="bg-white p-4 rounded-md">
+                <p>Interview</p>
+                <p id="interviewCount" class="text-green-500" >0</p>
+            </div>
+            <div class="bg-white p-4 rounded-md">
+                <p>Rejected</p>
+                <p id="rejectedCount" class="text-red-500" >0</p>
+            </div>
+        </div>
+    </header>
+
+    
+    <hr class= "my-5">
+
+    <main class="w-[80%] mx-auto">
+        <h2 class="font-semibold text-4xl pb-3">Available Jobs</h2>
+        <div class="gap-[20px] pb-5">
+            <button onclick = "toggleStyle('all-filter-btn')" id="all-filter-btn" class="bg-green-600 text-white px-9 py-3 rounded-[8px]">All</button>
+            <button onclick = "toggleStyle('interview-filter-btn')" id="interview-filter-btn" class="bg-white px-9 py-3 rounded-[8px]">Interview</button>
+            <button onclick = "toggleStyle('rejected-filter-btn')" id="rejected-filter-btn" class="bg-white px-9 py-3 rounded-[8px]">Rejected</button>
+        </div>
+        <!-- Filtered card -->
+
+        <!-- <section id="filtered-section" class="hidden" >
+
+        </section> -->
+        <section id="filtered-section" class="hidden">
+
+        </section>
+
+         
+
+        <section id="allCards" class="space-y-4" >
+            <!-- card 1 -->
+            <div class="card flex justify-between border-b-white bg-white rounded-[8px] px-5 py-10">
+                <!-- main part 1 -->
+                <div class="space-y-6">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="mobileName text-3xl font-semibold">Mobile First Corp</p>
+                        <p class="reactName">React Native Developer</p>
+                    </div>
+                    <!-- part-2 -->
+                     <div class="flex gap-2">
+                        <p class="jobcatagory">Remote</p>
+                        <p class="jobTime">Full-time</p>
+                        <p class="jobSalary">$130,000 - $175,000</p>
+                     </div>
+                     <!-- part 3 -->
+                      <div>
+                        <p class="status bg-gray-500 px-2 py-2 justify-items-center">Not Applied</p>
+                        <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                      </div>
+                      <div class="flex gap-5">
+                           <button class="interview-btn border-2 border-green-500 rounded-[8px] px-1 py-2 text-green-700">INTERVIEW</button>
+                           <button class="rejected-btn border-2 border-red-500 rounded-[8px] px-1 py-2 text-red-700">REJECTED</button>
+                       </div>
+                </div>
+                <!-- main part 2 -->
+                <div>
+                    <button class="btn-delete">Delete</button>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+             <div class="card flex justify-between border-b-white bg-white rounded-[8px] px-5 py-10">
+                <!-- main part 1 -->
+                <div class="space-y-6">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="mobileName text-3xl font-semibold">WebFlow Agency</p>
+                        <p class="reactName">Web Designer & Developerr</p>
+                    </div>
+                    <!-- part-2 -->
+                     <div class="flex gap-2">
+                        <p class="jobcatagory">Los Angeles, CA</p>
+                        <p class="jobTime">Part-time</p>
+                        <p class="jobSalary">$80,000 - $120,000</p>
+                     </div>
+                     <!-- part 3 -->
+                      <div>
+                        <p class="status bg-gray-500 px-1 py-1">Not Applied</p>
+                        <p class="notes">BCreate stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                      </div>
+                      <div class="flex gap-5">
+                           <button class="interview-btn border-2 border-green-500 rounded-[8px] px-1 py-2 text-green-700">INTERVIEW</button>
+                           <button class="rejected-btn border-2 border-red-500 rounded-[8px] px-1 py-2 text-red-700">REJECTED</button>
+                       </div>
+                </div>
+                <!-- main part 2 -->
+                <div>
+                    <button class="btn-delete">Delete</button>
+                </div>
+            </div>
+            <!-- card 3 -->
+             <div class="card flex justify-between border-b-white bg-white rounded-[8px] px-5 py-10">
+                <!-- main part 1 -->
+                <div class="space-y-6">
+                    <!-- part 1 -->
+                    <div>
+                        <p class="mobileName text-3xl font-semibold">Mobile First Corp</p>
+                        <p class="reactName">React Native Developer</p>
+                    </div>
+                    <!-- part-2 -->
+                     <div class="flex gap-2">
+                        <p class="jobcatagory">Remote</p>
+                        <p class="jobTime">Full-time</p>
+                        <p class="jobSalary">$130,000 - $175,000</p>
+                     </div>
+                     <!-- part 3 -->
+                      <div>
+                        <p class="status bg-gray-500 px-2 py-2 justify-items-center">Not Applied</p>
+                        <p class="notes">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+                      </div>
+                      <div class="flex gap-5">
+                           <button class="interview-btn border-2 border-green-500 rounded-[8px] px-1 py-2 text-green-700">INTERVIEW</button>
+                           <button class="rejected-btn border-2 border-red-500 rounded-[8px] px-1 py-2 text-red-700">REJECTED</button>
+                       </div>
+                </div>
+                <!-- main part 2 -->
+                <div>
+                    <button class="btn-delete">Delete</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+    
+   
+
+    
+ 
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
